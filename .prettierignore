@@ -1,0 +1,6 @@
+dist
+node_modules
+package-lock.json
+# 문서는 손으로 정리한 표 모양을 유지한다
+docs
+README.md

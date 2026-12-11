@@ -23,6 +23,24 @@
   - 렌더링: DOM/CSS로 시작 → 벤치마크 씬 측정 결과를 근거로 Canvas(PixiJS)로 전환
   - 데이터·실시간: Supabase (익명 로그인, DB 함수, Realtime Presence)
 
+## 실행 방법
+
+1. Node.js를 설치한다.
+2. `.env.example`을 복사해 `.env.local`을 만들고 Supabase 값을 채운다.
+3. 아래 명령을 실행한다.
+
+```bash
+npm install
+npm run dev
+```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `npm run dev` | 개발 서버 실행 (http://localhost:5173) |
+| `npm run build` | 타입 검사 + 배포용 빌드 |
+| `npm run lint` | 코드 실수 검사 (oxlint) |
+| `npm run format` | 코드 모양 맞추기 (Prettier) |
+
 ## 용어 설명
 
 문서에 나오는 용어를 이 프로젝트 기준으로 쉽게 풀었다.
@@ -69,3 +87,4 @@
 | 2026-12-11 | 문서 간 표현 충돌 정리, 화면 번호 S-01부터 다시 매김, 여러 탭은 사용자 번호 기준으로 고양이 한 마리, Broadcast 쓰지 않기로 변경 |
 | 2026-12-11 | 전체 재검토: 시크릿 창·다른 브라우저는 다른 사용자로 명시, M1 완료 기준 수정, 나가기 시 다른 탭에 알리는 방법, 좌석 이동 때도 오래된 좌석 정리 |
 | 2026-12-11 | 커밋 규칙과 코딩 컨벤션 문서(05) 추가 |
+| 2026-12-11 | M0 세팅: React + Vite + TypeScript 프로젝트, Supabase 익명 로그인 화면 |

@@ -189,7 +189,8 @@ type SeatPresence = {
 
 ### 4-5. 모양 (포매팅)
 
-- 모양은 사람이 정하지 않고 도구에 맡긴다: **Prettier**(모양 맞추기) + **ESLint**(실수 잡기).
+- 모양은 사람이 정하지 않고 도구에 맡긴다: **Prettier**(모양 맞추기) + **oxlint**(실수 잡기, Vite 템플릿 기본 도구로 ESLint와 같은 역할).
+- 커밋 전에 `npm run format`, `npm run lint`, `npm run build`가 통과하는지 확인한다.
 - Prettier 설정: 들여쓰기 2칸, 작은따옴표, 세미콜론 사용, 한 줄 최대 100자.
 - 저장할 때 자동으로 Prettier가 돌게 에디터를 설정한다.
 

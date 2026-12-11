@@ -12,3 +12,13 @@ dist/
 
 # 로그
 *.log
+
+# Vite 템플릿 기본값
+dist-ssr
+*.local
+npm-debug.log*
+
+# 에디터
+.vscode/*
+!.vscode/extensions.json
+.idea
