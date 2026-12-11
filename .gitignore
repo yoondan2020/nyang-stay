@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# 비밀값 (docs/05-conventions.md 4-4)
+.env
+.env.local
+.env.*.local
+
+# 의존성, 빌드 결과
+node_modules/
+dist/
+
+# 로그
+*.log
