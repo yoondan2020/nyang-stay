@@ -187,7 +187,7 @@
 
 | 항목 | 시작값 | 정하는 때 |
 | --- | --- | --- |
-| Presence에 싣는 데이터의 정확한 모양 | `{ user_id, cat_type, seat_no, status, status_since, studied_before }` | M2 |
-| 공부 자세 3가지 중 무엇을 보여줄지 | 공부를 시작할 때마다 랜덤으로 골라 Presence에 함께 싣기 (직접 고르기·고정도 후보) | M2 |
+| Presence에 싣는 데이터의 정확한 모양 | `{ user_id, cat_type, seat_no, status, status_since, studied_before_ms, pose }` (12-11 M2 첫 구현, 시계 보정 뒤 확정) | M2 |
+| 공부 자세 3가지 중 무엇을 보여줄지 | 공부를 시작할 때마다 랜덤으로 골라 Presence의 `pose`로 함께 싣기 (12-11 이대로 구현) | M2 |
 | 하트비트 간격 / 좌석 정리 기준 시간 | 30초마다 / 2분 동안 없으면 정리 | M3 |
 | 성능 측정 환경 | 개발에 쓰는 컴퓨터 + Chrome, CPU 쓰로틀링 없음과 4x 두 가지 | M4 |

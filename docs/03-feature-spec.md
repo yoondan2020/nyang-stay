@@ -91,8 +91,8 @@ MVP에서 만들지 않는 것은 [MVP 범위 6장](01-mvp-scope.md#6-mvp-기능
 
 ### 완료 기준
 
-- [ ] 여러 클라이언트가 동시에 입장해도 좌석이 중복 배정되지 않는다.
-- [ ] 모든 방이 차면 새 방이 만들어진다.
+- [x] 여러 클라이언트가 동시에 입장해도 좌석이 중복 배정되지 않는다. (12-11, `scripts/join-concurrency.mjs` 14명 동시 입장 2회: 중복 0건)
+- [x] 모든 방이 차면 새 방이 만들어진다.
 
 ---
 
@@ -143,18 +143,18 @@ MVP에서 만들지 않는 것은 [MVP 범위 6장](01-mvp-scope.md#6-mvp-기능
 ### 상세 요구사항
 
 1. 상태는 `studying` / `resting`이다.
-2. 상태가 바뀐 시각(`status_since`)과 **그 전까지 쌓인 공부 시간(`studied_before`)**을 함께 공유한다. 각 화면에서 계산하고, 타이머 값을 매초 보내지 않는다.
-   - 공부 중: `studied_before + (지금 - status_since)`
+2. 상태가 바뀐 시각(`status_since`)과 **그 전까지 쌓인 공부 시간(`studied_before_ms`)**을 함께 공유한다. 각 화면에서 계산하고, 타이머 값을 매초 보내지 않는다.
+   - 공부 중: `studied_before_ms + (지금 - status_since)`
    - 휴식 중: 숫자를 띄우지 않고 '휴식 중' 표시만 보여준다.
-   - 공부 → 휴식: `studied_before`에 이번 공부 시간을 더한다.
-   - 휴식 → 공부: `studied_before`는 그대로, `status_since`만 새로 정한다.
+   - 공부 → 휴식: `studied_before_ms`에 이번 공부 시간을 더한다.
+   - 휴식 → 공부: `studied_before_ms`는 그대로, `status_since`만 새로 정한다.
 3. 기기 시계 오차를 줄이기 위해 서버 시각과의 차이를 구해 보정한다.
 4. 현재 상태는 Presence에 싣는다. Broadcast는 쓰지 않는다.
 5. 상태 변경을 빠르게 여러 번 누르면 쓰로틀링한다.
    - 내 상태 전환은 **낙관적 UI**로 처리한다. 버튼을 누르면 자세·타이머를 먼저 바꾸고, Presence 반영이 실패하면 원래 상태로 되돌리고 안내한다.
 6. 받는 쪽에서는 자세가 바뀔 때 자연스럽게 전환되게 보여준다. 타이머 숫자는 받은 값이 아니라 각 화면에서 계산하므로 보간이 필요 없다.
 7. 같은 방 고양이 6마리의 타이머가 매초 바뀌므로, 타이머 갱신이 화면 전체를 다시 그리게 만들지 않도록 한다 ([학습 계획 1-2](04-learning-plan.md) 타이머 함정).
-8. 재연결 후 마지막 상태, `status_since`, `studied_before`를 복구한다.
+8. 재연결 후 마지막 상태, `status_since`, `studied_before_ms`를 복구한다.
 
 ### 완료 기준
 
@@ -217,7 +217,7 @@ MVP에서 만들지 않는 것은 [MVP 범위 6장](01-mvp-scope.md#6-mvp-기능
 | rooms | id, seat_count (6 고정), created_at | 자동 배정용 방. 비어도 지우지 않고 다시 씀 |
 | seats | room_id, seat_no, user_id (nullable, unique), last_seen_at | 좌석과 앉은 사람. `(room_id, seat_no)` 기본 키 |
 
-> 공부/휴식 상태, `status_since`, `studied_before`는 Realtime(Presence)으로만 다루고 DB에는 저장하지 않는다.
+> 공부/휴식 상태, `status_since`, `studied_before_ms`는 Realtime(Presence)으로만 다루고 DB에는 저장하지 않는다.
 
 ## 비기능 요구사항
 
