@@ -28,13 +28,13 @@ export function useAnonymousSession() {
         setState({ status: 'error', message });
       });
 
-    // 다른 탭에서 로그아웃하는 등 세션이 바뀌면 화면도 따라가게 한다.
+    // 다른 탭 로그아웃 등 세션 변경 시 화면도 갱신
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       if (isCancelled || !session) return;
       setState({ status: 'ready', userId: session.user.id });
     });
 
-    // 화면을 떠날 때 구독을 해제한다 (docs/05-conventions.md 4-3).
+    // 화면 떠날 때 구독 해제 (docs/05-conventions.md 4-3)
     return () => {
       isCancelled = true;
       data.subscription.unsubscribe();

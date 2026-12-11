@@ -1,7 +1,7 @@
 import { useAnonymousSession } from './features/auth/useAnonymousSession';
 
-// M0 확인용 화면: 익명 로그인 후 사용자 id가 보이면 완료.
-// M1에서 캐릭터 선택(S-01) ↔ 방(S-02) 화면 전환으로 바뀐다.
+// M0 확인용 화면: 익명 로그인 후 사용자 id 표시되면 완료
+// M1에서 캐릭터 선택(S-01) ↔ 방(S-02) 화면 전환으로 교체 예정
 export default function App() {
   const { state, retry } = useAnonymousSession();
 
