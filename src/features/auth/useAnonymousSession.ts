@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { ensureAnonymousSession } from './ensureAnonymousSession';
+import { errorMessage } from '../../lib/errorMessage';
 
 export type AnonymousSessionState =
   | { status: 'not-configured' }
@@ -24,8 +25,7 @@ export function useAnonymousSession() {
       })
       .catch((error: unknown) => {
         if (isCancelled) return;
-        const message = error instanceof Error ? error.message : String(error);
-        setState({ status: 'error', message });
+        setState({ status: 'error', message: errorMessage(error) });
       });
 
     // 다른 탭 로그아웃 등 세션 변경 시 화면도 갱신
