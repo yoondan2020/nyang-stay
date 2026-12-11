@@ -100,7 +100,7 @@ perf(render): 고양이 타이머를 state 대신 DOM 직접 갱신으로 변경
 ├── supabase/
 │   └── migrations/          DB 변경 SQL (테이블, 함수, RLS)
 ├── public/
-│   └── cats/                고양이 그림 (4종 × 공부·휴식)
+│   └── cats/                고양이 그림 (4종 × 공부 3 + 휴식 1)
 └── src/
     ├── main.tsx             시작점
     ├── App.tsx              화면 전환 (캐릭터 선택 ↔ 방 ↔ 벤치마크)
