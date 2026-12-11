@@ -22,3 +22,9 @@ npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# 동시성 테스트용 익명 세션
+scripts/.test-sessions.json
+
+# 개인 공부 노트 (커밋하지 않음)
+study/
