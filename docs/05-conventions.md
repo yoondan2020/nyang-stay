@@ -99,8 +99,7 @@ perf(render): 고양이 타이머를 state 대신 DOM 직접 갱신으로 변경
 ├── docs/                    기획·학습·측정 문서
 ├── supabase/
 │   └── migrations/          DB 변경 SQL (테이블, 함수, RLS)
-├── public/
-│   └── cats/                고양이 그림 (4종 × 공부 3 + 휴식 1)
+├── scripts/                 동시성 테스트 같은 개발용 스크립트
 └── src/
     ├── main.tsx             시작점
     ├── App.tsx              화면 전환 (캐릭터 선택 ↔ 방 ↔ 벤치마크)
@@ -114,12 +113,16 @@ perf(render): 고양이 타이머를 state 대신 DOM 직접 갱신으로 변경
     │   ├── presence/
     │   ├── timer/
     │   └── bench/           S-99 벤치마크 씬
+    ├── assets/
+    │   ├── cats/            고양이 그림 SVG (4종 × 공부 3 + 휴식 1)
+    │   └── room/            방 배경 SVG
     ├── components/          여러 기능에서 같이 쓰는 컴포넌트
     ├── hooks/               여러 기능에서 같이 쓰는 훅
     ├── constants.ts         좌석 수, 하트비트 간격 같은 고정값
     └── types.ts             여러 곳에서 쓰는 타입
 ```
 
+- 고양이 그림은 `public/`이 아니라 `src/assets/cats/`에 두고 SVG 내용을 화면에 그대로 넣는다. `<img>`로 넣으면 꼬리·고개 애니메이션 CSS가 그림 안쪽에 닿지 않기 때문이다.
 - 한 기능에서만 쓰는 컴포넌트·훅은 그 기능 폴더 안에 둔다. 두 곳 이상에서 쓰게 되면 `components/`나 `hooks/`로 옮긴다.
 
 ## 4. 코딩 컨벤션
@@ -161,6 +164,8 @@ type SeatPresence = {
   seat_no: number;
   status: StudyStatus;
   status_since: string; // 서버 시각 기준 ISO 문자열
+  studied_before_ms: number; // 이번 공부 구간 전까지 쌓인 공부 시간
+  pose: StudyPose; // 공부 중 자세 (모든 화면에서 같게)
 };
 ```
 
